@@ -258,25 +258,50 @@ export const webProjects: { name: string; note: string; url?: string; links?: Li
 ).map((w: any) => ({ ...w, note: w.note ?? "", links: w.links?.length ? w.links : undefined, background: w.background ?? "#ddd" }));
 
 /* ---------- store ---------- */
-/** Products shown under the store cards on the Store page (hidden while empty). */
-// A link that isn't a full web address is dropped, so the card can't lead to a broken page.
+/** Products on the Store page, each with its own page at /store/<slug>.
+ * A link that isn't a full web address is dropped, so the button can't lead to a broken page. */
 export type Product = {
+  slug: string;
+  /** Full name, shown on the product page */
   name: string;
+  /** The part of the name before " - ", shown on the cards */
+  shortName: string;
+  kind: string;
+  files?: string;
+  app?: string;
   image: StaticImageData;
   images: StaticImageData[];
   description?: string;
+  /** undefined means free */
   price?: number;
   href?: string;
   button: string;
 };
-export const products: Product[] = arr(C.store.products).map(
-  (p: any): Product => ({
+const slugify = (s: string) =>
+  s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "product";
+
+const seenSlugs = new Set<string>();
+export const products: Product[] = arr(C.store.products).map((p: any): Product => {
+  const shortName = String(p.name).split(" - ")[0].trim();
+  // a unique page address, made from the name unless one is set in the dashboard
+  let slug = slugify(p.slug || shortName);
+  for (let n = 2; seenSlugs.has(slug); n++) slug = `${slugify(p.slug || shortName)}-${n}`;
+  seenSlugs.add(slug);
+  return {
+    slug,
     name: p.name,
+    shortName,
+    kind: p.kind || "Other",
+    files: p.files,
+    app: p.app && p.app !== "none" ? p.app : undefined,
     image: p.image,
     images: arr(p.images),
     description: p.description,
     price: p.price != null && num(p.price) > 0 ? num(p.price) : undefined,
     href: /^https?:\/\//.test(p.href ?? "") ? p.href : undefined,
     button: p.button || "Download",
-  })
-);
+  };
+});
+export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+/** Product types in the order they first appear, for the Store filters */
+export const productKinds = [...new Set(products.map((p) => p.kind))];

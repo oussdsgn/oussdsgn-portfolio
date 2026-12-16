@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
-import { pageText, products, site } from "@/data/site";
+import { pageText, productKinds, products, site } from "@/data/site";
 import { StoreLogo } from "@/components/StoreLogo";
-import { Products } from "@/components/Products";
+import { StoreGrid } from "@/components/StoreGrid";
 
 export const metadata: Metadata = { title: "Store" };
 
@@ -18,20 +18,27 @@ export default function StorePage() {
           <Reveal as="p" className="store__intro">
             {pageText.storeIntro}
           </Reveal>
-          <div className="store__cards">
-            {site.stores.map((st, i) => (
-              <Reveal key={st.id} delay={i * 90}>
-                <a className={`store-card store-card--${st.id}`} href={st.href} target="_blank" rel="noopener noreferrer" data-cursor="Visit">
-                  <StoreLogo id={st.id} className="store-card__logo" />
-                  <span className="store-card__name">{st.name} <span aria-hidden="true">↗</span></span>
-                  <span className="store-card__handle">{st.handle}</span>
-                  <span className="store-card__note">{st.note}</span>
-                  <span className="store-card__cta">{st.cta}</span>
-                </a>
-              </Reveal>
-            ))}
+
+          {products.length > 0 && <StoreGrid products={products} kinds={productKinds} />}
+
+          {/* The marketplaces, as a compact row under the products */}
+          <div className="store__also">
+            <p className="store__also-label"><span>Also on</span><span>Paid assets &amp; artwork</span></p>
+            <div className="store__links">
+              {site.stores.map((st, i) => (
+                <Reveal key={st.id} delay={i * 90}>
+                  <a className={`store-link store-link--${st.id}`} href={st.href} target="_blank" rel="noopener noreferrer" data-cursor="Visit">
+                    <StoreLogo id={st.id} className="store-link__logo" />
+                    <span className="store-link__text">
+                      <span className="store-link__name">{st.name}</span>
+                      <span className="store-link__note">{st.note}</span>
+                    </span>
+                    <span className="store-link__arrow" aria-hidden="true">↗</span>
+                  </a>
+                </Reveal>
+              ))}
+            </div>
           </div>
-          {products.length > 0 && <Products products={products} />}
         </div>
       </div>
       <Cta />

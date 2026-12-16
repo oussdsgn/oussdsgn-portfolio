@@ -389,18 +389,39 @@ export default config({
       schema: {
         products: fields.array(
           fields.object({
-            name: req("Name"),
-            image: reqImg("Main picture", "Shown on the Store page; click it to open the product pop-up."),
+            name: req("Name", "e.g. Division - Bold Geometric Font Family. The cards show the part before the dash."),
+            slug: t("URL", "The page address: /store/<this>, e.g. division. Leave empty to make it from the name."),
+            kind: fields.select({
+              label: "Type",
+              description: "Sets the filter on the Store page and the line above the name.",
+              defaultValue: "Fonts",
+              options: ["Fonts", "Scripts", "Templates", "Mockups", "Wallpapers", "Brushes", "Other"].map((v) => ({ label: v, value: v })),
+            }),
+            files: t("Files", "e.g. TTF, OTF, WOFF, WOFF2 or JSX"),
+            app: fields.select({
+              label: "App badge",
+              description: "Small badge on the picture for tools made for one app.",
+              defaultValue: "none",
+              options: [
+                { label: "None", value: "none" },
+                { label: "Ai (Illustrator)", value: "Ai" },
+                { label: "Ps (Photoshop)", value: "Ps" },
+                { label: "Ae (After Effects)", value: "Ae" },
+                { label: "Id (InDesign)", value: "Id" },
+                { label: "Fg (Figma)", value: "Fg" },
+              ],
+            }),
+            image: reqImg("Main picture", "Shown on the card and first on the product page, uncropped."),
             images: fields.array(fields.image({ label: "Picture", validation: { isRequired: true } }), {
               label: "More pictures",
-              description: "Extra pictures shown in the pop-up, after the main one.",
+              description: "Extra pictures on the product page, after the main one.",
               itemLabel: (p) => p.value?.filename ?? "Picture",
             }),
-            description: area("Description", "A few lines shown in the pop-up."),
-            price: fields.number({ label: "Price ($)", description: "Leave empty to hide the price tag.", step: 0.01 }),
+            description: area("Description", "Shown on the product page; the card shows its first two lines."),
+            price: fields.number({ label: "Price ($)", description: "Leave empty for FREE.", step: 0.01 }),
             href: fields.url({
               label: "Download link",
-              description: "Where the button at the bottom of the pop-up goes, starting with https:// (e.g. your Gumroad product page)",
+              description: "Where the DOWNLOAD button goes, starting with https:// (e.g. a Google Drive or Gumroad link)",
               validation: { isRequired: true },
             }),
             button: t("Button text", "Leave empty for “Download”."),

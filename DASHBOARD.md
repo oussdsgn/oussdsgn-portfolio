@@ -9,7 +9,7 @@ Everything on the site is edited at **https://oussdsgn.vercel.app/keystatic**:
 | **Home page** | Selected works (picked from your projects, in order), services, process steps, testimonials, numbers. |
 | **About page** | Intro, approach, tools, languages, visual explorations, client logos, experience, education. |
 | **Work page** | Category filters, the extra-pieces archive (logos, posts, posters, mockups) and the websites list. |
-| **Store page** | Products under the store cards. |
+| **Store page** | Your products. Each gets its own page at /store/<url>: name, type (sets the filters), files, app badge, pictures, description, price (empty = FREE), download link. |
 | **Page text** | Hero lines, home intro, services heading, contact banner, Journal/Store intros, contact title, 404 text. |
 | **Site settings** | Name, job title, city, time zone, email, phone, contact-form key, hero and portrait images, marquee words, social links, header and footer menus, store cards. |
 
@@ -18,6 +18,7 @@ Each time you press **Save**, the dashboard commits the change to GitHub and Ver
 Tips:
 - **Adding a project:** Projects → Add. A new project gets order 0, so it shows first on the Work page. Tick **Draft** to keep it off the live site while you work on it.
 - **Showing it on the home page:** Home page → Selected works.
+- **Adding a product:** Store page → Products → Add. The card shows the part of the name before " - " (e.g. "Division"), the product page shows the full name.
 - **Images:** upload JPG or PNG at the size you want shown (2000–2800 px wide is plenty). The site makes the smaller versions.
 - **Videos:** MP4, muted, under ~5 MB.
 
