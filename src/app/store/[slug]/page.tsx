@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Arrow } from "@/components/Logo";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
@@ -35,7 +36,7 @@ export default async function ProductPage({ params }: Params) {
     <>
       <div className="page-top product-page">
         <div className="container">
-          <Link className="cs-back" href="/store"><span aria-hidden="true">←</span> Store</Link>
+          <Link className="cs-back" href="/store"><Arrow className="cs-back__arrow" /> Store</Link>
           <div className="pp">
             <ProductGallery pics={[p.image, ...p.images]} name={p.name} />
             <div className="pp-info">

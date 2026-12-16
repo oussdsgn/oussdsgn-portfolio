@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Arrow } from "@/components/Logo";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/ArticleCard";
 import { Reveal } from "@/components/Reveal";
@@ -63,7 +64,7 @@ export default async function ArticlePage({ params }: Params) {
     <>
       <article className="page-top journal-article">
         <div className="container">
-          <Link className="cs-back" href="/journal"><span aria-hidden="true">←</span> Journal</Link>
+          <Link className="cs-back" href="/journal"><Arrow className="cs-back__arrow" /> Journal</Link>
           <header className="ja-head">
             <p className="article__meta">{a.category} / {a.date}</p>
             <h1 className="ja-title"><span className="line"><span>{a.title}</span></span></h1>

@@ -426,7 +426,7 @@ export default config({
             }),
             button: t("Button text", "Leave empty for “Download”."),
           }),
-          { label: "Products", itemLabel: (p) => p.fields.name.value }
+          { label: "Products", description: "The last product in this list shows first on the Store page; drag to reorder.", itemLabel: (p) => p.fields.name.value }
         ),
       },
     }),

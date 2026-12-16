@@ -620,8 +620,9 @@ ul, ol { list-style: none; padding: 0; }
 
 /* Case study */
 .case-study { padding-bottom: 40px; }
-.cs-back { display: inline-flex; gap: 10px; margin-top: 64px; font-size: 17px; font-weight: 500; color: var(--grey); transition: color 0.3s, gap 0.4s var(--ease); }
+.cs-back { display: inline-flex; align-items: center; gap: 10px; margin-top: 64px; font-size: 17px; font-weight: 500; color: var(--grey); transition: color 0.3s, gap 0.4s var(--ease); }
 .cs-back:hover { color: var(--black); gap: 14px; }
+.cs-back__arrow { flex: none; width: 22px; height: 12px; transform: rotate(180deg); }
 .cs-title { padding: 40px 0 56px; font-size: clamp(44px, 4.6vw, 72px); font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
 .cs-cover { overflow: hidden; border-radius: var(--radius); background: #eee; }
 .cs-cover img { width: 100%; height: auto; }

@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: Params) {
     <>
       <article className="page-top case-study">
         <div className="container">
-          <Link className="cs-back" href="/projects"><span aria-hidden="true">←</span> All works</Link>
+          <Link className="cs-back" href="/projects"><Arrow className="cs-back__arrow" /> All works</Link>
           {project.draft && (
             <p className="cs-draft" role="note">Draft: placeholder content. This page is hidden on the live site until the real content is added.</p>
           )}

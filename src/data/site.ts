@@ -281,7 +281,8 @@ const slugify = (s: string) =>
   s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "product";
 
 const seenSlugs = new Set<string>();
-export const products: Product[] = arr(C.store.products).map((p: any): Product => {
+// The last product added in the dashboard shows first.
+export const products: Product[] = arr(C.store.products).slice().reverse().map((p: any): Product => {
   const shortName = String(p.name).split(" - ")[0].trim();
   // a unique page address, made from the name unless one is set in the dashboard
   let slug = slugify(p.slug || shortName);
