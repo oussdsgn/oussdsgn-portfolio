@@ -33,6 +33,12 @@
       ],
       "description": "A modern grotesque with clean shapes and balanced proportions. There is support for the Cyrillic. In the family, 18 italicized characters, ligatures, and alternative symbols.\n\nWhere to apply: branding and logos, site and interface titles, promotional materials and presentations, packaging, posters, editorial design and publishing.\n\n📁 TTF, OTF, WOFF, WOFF2 ",
       "href": "https://drive.google.com/file/d/1a_Oiz3kORq5tl2_4krTSTorJxb-Sft0_/view?usp=drive_link"
+    },
+    {
+      "name": "Arrange Elements - Adobe Illustrator Script",
+      "image": "products/3/image.jpg",
+      "description": "An Adobe Illustrator script that turns a messy selection into a clean grid. Select your elements, run the script and enter four values: the width and height of each box (mm), the number of columns and the gap between elements (mm).\n\nEvery element is scaled proportionally to fit its box, with no distortion, then centred in its cell. The grid starts at the top left of your selection, and locked or hidden elements are skipped.\n\nHow to run: in Illustrator, go to File > Scripts > Other Script and choose the .jsx file.\n\n📁 JSX (inside a ZIP)",
+      "href": "https://oussdsgn.vercel.app/downloads/Arrange_Illustrator_Elements.zip"
     }
   ]
 }
