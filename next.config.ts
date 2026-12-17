@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
       // removed projects
       { source: "/projects/animal-logos", destination: "/projects", permanent: true },
       { source: "/projects/scary-cupcake", destination: "/projects", permanent: true },
+      { source: "/projects/green-burger", destination: "/projects", permanent: true },
     ];
   },
   env: {
