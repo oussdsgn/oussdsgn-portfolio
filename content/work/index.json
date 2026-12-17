@@ -713,7 +713,8 @@
       "stack": "Expo · React Native",
       "icon": "apps/2/icon.jpg",
       "background": "#7cc04a",
-      "links": []
+      "links": [],
+      "screen": "apps/2/screen.jpg"
     }
   ]
 }

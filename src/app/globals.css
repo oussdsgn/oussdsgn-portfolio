@@ -1246,7 +1246,7 @@ p.cs-list.is-todo { display: inline-block; }
   .archive__grid--posts .piece { margin-bottom: 10px; }
   .pgrid, .store__links, .apps__grid { grid-template-columns: 1fr; }
   .apps__grid { gap: 44px; }
-  .app__tile { aspect-ratio: 1 / 1.05; }
+  .app__tile { aspect-ratio: 1 / 1.05; padding-top: 44px; }
   .app__phone { width: 42%; }
   .pgrid { gap: 40px; }
   .store__links { gap: 12px; }
