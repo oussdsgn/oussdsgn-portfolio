@@ -8,7 +8,12 @@ const nextConfig: NextConfig = {
   },
   // The old Assets Store URL may already be shared or indexed.
   async redirects() {
-    return [{ source: "/assets-store", destination: "/store", permanent: true }];
+    return [
+      { source: "/assets-store", destination: "/store", permanent: true },
+      // removed projects
+      { source: "/projects/animal-logos", destination: "/projects", permanent: true },
+      { source: "/projects/scary-cupcake", destination: "/projects", permanent: true },
+    ];
   },
   env: {
     // Draft projects (placeholder content) appear locally and on Vercel preview
