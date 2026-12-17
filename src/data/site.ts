@@ -265,6 +265,7 @@ export type App = {
   platforms?: string;
   description?: string;
   stack?: string;
+  thumbnail?: StaticImageData;
   screen?: StaticImageData;
   icon?: StaticImageData;
   background: string;
@@ -277,6 +278,7 @@ export const apps: App[] = arr(W.apps).map((a: any): App => ({
   platforms: a.platforms,
   description: a.description,
   stack: a.stack,
+  thumbnail: a.thumbnail,
   screen: a.screen,
   icon: a.icon,
   background: a.background ?? "#eee",

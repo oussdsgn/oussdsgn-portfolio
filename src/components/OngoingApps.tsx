@@ -12,14 +12,20 @@ export function OngoingApps() {
         <p className="more__note">Apps I design and build myself, from the first sketch to the code.</p>
       </div>
       <div className="apps__grid">
-        {apps.map((a, i) => (
+        {apps.map((a, i) => {
+          const status = (
+            <div className={`app__status${a.thumbnail ? " app__status--below" : ""}`}>
+              <span className={a.live ? "is-live" : undefined}>{a.status}</span>
+              {a.platforms && <span>{a.platforms}</span>}
+            </div>
+          );
+          return (
           <Reveal key={a.name} delay={(i % 3) * 90} className="app">
-            <div className="app__tile" style={{ background: a.background }}>
-              <div className="app__status">
-                <span className={a.live ? "is-live" : undefined}>{a.status}</span>
-                {a.platforms && <span>{a.platforms}</span>}
-              </div>
-              {a.screen ? (
+            <div className={`app__tile${a.thumbnail ? " app__tile--thumb" : ""}`} style={a.thumbnail ? undefined : { background: a.background }}>
+              {!a.thumbnail && status}
+              {a.thumbnail ? (
+                <Image className="app__thumb" src={a.thumbnail} alt={`${a.name} on a phone`} placeholder="blur" sizes="(max-width: 760px) 100vw, 33vw" />
+              ) : a.screen ? (
                 <div className="app__phone">
                   <Image src={a.screen} alt={`${a.name} on a phone`} placeholder="blur" sizes="(max-width: 760px) 45vw, 16vw" />
                 </div>
@@ -27,6 +33,7 @@ export function OngoingApps() {
                 <Image className="app__icon" src={a.icon} alt={`${a.name} app icon`} placeholder="blur" sizes="(max-width: 760px) 40vw, 12vw" />
               ) : null}
             </div>
+            {a.thumbnail && status}
             <h3 className="app__name">{a.name}</h3>
             {a.description && <p className="app__text">{a.description}</p>}
             {a.stack && <p className="app__stack">{a.stack}</p>}
@@ -42,7 +49,8 @@ export function OngoingApps() {
               )}
             </div>
           </Reveal>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

@@ -682,7 +682,8 @@
           "label": "Download APK",
           "href": "https://wesh-kayen.web.app/download/wesh-kayen.apk"
         }
-      ]
+      ],
+      "thumbnail": "apps/0/thumbnail.jpg"
     },
     {
       "name": "IMMO Agency",
@@ -702,7 +703,8 @@
           "label": "Android APK",
           "href": "https://github.com/oussdsgn/immo-agency-spring/releases/latest/download/IMMO-Agency.apk"
         }
-      ]
+      ],
+      "thumbnail": "apps/1/thumbnail.jpg"
     },
     {
       "name": "Stroll",
@@ -714,7 +716,8 @@
       "icon": "apps/2/icon.jpg",
       "background": "#7cc04a",
       "links": [],
-      "screen": "apps/2/screen.jpg"
+      "screen": "apps/2/screen.jpg",
+      "thumbnail": "apps/2/thumbnail.jpg"
     }
   ]
 }
