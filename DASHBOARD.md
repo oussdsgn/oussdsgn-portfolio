@@ -8,7 +8,7 @@ Everything on the site is edited at **https://oussdsgn.vercel.app/keystatic**:
 | **Journal articles** | Title, URL, date, category, cover, subtitle, body (paragraphs, images, videos), source button, links, credits. |
 | **Home page** | Selected works (picked from your projects, in order), services, process steps, testimonials, numbers. |
 | **About page** | Intro, approach, tools, languages, visual explorations, client logos, experience, education. |
-| **Work page** | Category filters, the extra-pieces archive (logos, posts, posters, mockups) and the websites list. |
+| **Work page** | Category filters, the extra-pieces archive (logos, posts, posters, mockups), the websites list and **Ongoing projects** (your apps: status, platforms, phone screenshot or icon, tile colour, links). |
 | **Store page** | Your products. Each gets its own page at /store/<url>: name, type (sets the filters), files, app badge, pictures, description, price (empty = FREE), download link. |
 | **Page text** | Hero lines, home intro, services heading, contact banner, Journal/Store intros, contact title, 404 text. |
 | **Site settings** | Name, job title, city, time zone, email, phone, contact-form key, hero and portrait images, marquee words, social links, header and footer menus, store cards. |

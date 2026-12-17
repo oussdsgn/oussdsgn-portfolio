@@ -379,6 +379,21 @@ export default config({
           }),
           { label: "Websites", itemLabel: (p) => p.fields.name.value }
         ),
+        apps: fields.array(
+          fields.object({
+            name: req("Name"),
+            status: req("Status", "e.g. Live demo, Android · APK, In development"),
+            live: fields.checkbox({ label: "Live", description: "Adds a green dot to the status: the app can be used today." }),
+            platforms: t("Platforms", "e.g. Web · Android"),
+            description: area("Description", "One or two lines on what the app does."),
+            stack: t("Built with", "e.g. Kotlin · Jetpack Compose · Firebase"),
+            screen: img("Phone screenshot", "Shown in a phone frame. Leave empty to show the icon instead."),
+            icon: img("App icon", "Shown when there is no screenshot."),
+            background: bg("Tile colour"),
+            links: links("Links"),
+          }),
+          { label: "Ongoing projects (apps)", description: "Apps shown at the bottom of the Work page, in this order.", itemLabel: (p) => p.fields.name.value }
+        ),
       },
     }),
 

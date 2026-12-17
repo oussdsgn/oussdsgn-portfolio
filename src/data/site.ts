@@ -257,6 +257,32 @@ export const webProjects: { name: string; note: string; url?: string; links?: Li
   W.webProjects
 ).map((w: any) => ({ ...w, note: w.note ?? "", links: w.links?.length ? w.links : undefined, background: w.background ?? "#ddd" }));
 
+/** Apps in progress, at the bottom of the Work page */
+export type App = {
+  name: string;
+  status: string;
+  live: boolean;
+  platforms?: string;
+  description?: string;
+  stack?: string;
+  screen?: StaticImageData;
+  icon?: StaticImageData;
+  background: string;
+  links: Link[];
+};
+export const apps: App[] = arr(W.apps).map((a: any): App => ({
+  name: a.name,
+  status: a.status,
+  live: !!a.live,
+  platforms: a.platforms,
+  description: a.description,
+  stack: a.stack,
+  screen: a.screen,
+  icon: a.icon,
+  background: a.background ?? "#eee",
+  links: arr(a.links).map(link).filter((l): l is Link => !!l),
+}));
+
 /* ---------- store ---------- */
 /** Products on the Store page, each with its own page at /store/<slug>.
  * A link that isn't a full web address is dropped, so the button can't lead to a broken page. */

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { WorkExplorer } from "@/components/WorkExplorer";
+import { OngoingApps } from "@/components/OngoingApps";
 import { Cta } from "@/components/Cta";
 import { projects } from "@/data/site";
 
@@ -15,6 +16,7 @@ export default function ProjectsPage() {
             <p className="page-head__count">({String(projects.length).padStart(2, "0")})</p>
           </div>
           <WorkExplorer />
+          <OngoingApps />
         </div>
       </div>
       <Cta />

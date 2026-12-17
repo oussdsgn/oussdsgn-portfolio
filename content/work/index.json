@@ -667,5 +667,53 @@
       "mobile": "webProjects/9/mobile.jpg",
       "background": "linear-gradient(140deg, #2a63c4, #0a2a66)"
     }
+  ],
+  "apps": [
+    {
+      "name": "Wesh Derna?",
+      "status": "Android · APK",
+      "live": true,
+      "description": "Find events and places in Algerian cities.",
+      "stack": "Kotlin · Jetpack Compose · Firebase",
+      "screen": "apps/0/screen.jpg",
+      "background": "#0d1422",
+      "links": [
+        {
+          "label": "Download APK",
+          "href": "https://wesh-kayen.web.app/download/wesh-kayen.apk"
+        }
+      ]
+    },
+    {
+      "name": "IMMO Agency",
+      "status": "Live demo",
+      "live": true,
+      "platforms": "Web · Android",
+      "description": "Rental management for a property agency: residents report problems with photos, the agency plans the repairs. In French and Arabic.",
+      "stack": "Spring Boot · Angular · PostgreSQL",
+      "screen": "apps/1/screen.jpg",
+      "background": "#f1e9e1",
+      "links": [
+        {
+          "label": "Open demo",
+          "href": "https://oussdsgn.github.io/immo-agency-spring/"
+        },
+        {
+          "label": "Android APK",
+          "href": "https://github.com/oussdsgn/immo-agency-spring/releases/latest/download/IMMO-Agency.apk"
+        }
+      ]
+    },
+    {
+      "name": "Stroll",
+      "status": "In development",
+      "live": false,
+      "platforms": "iOS · Android",
+      "description": "Walking, gamified: daily steps become quests, streaks, XP and badges, with a walker who walks while you walk.",
+      "stack": "Expo · React Native",
+      "icon": "apps/2/icon.jpg",
+      "background": "#7cc04a",
+      "links": []
+    }
   ]
 }
