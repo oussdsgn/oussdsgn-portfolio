@@ -1,26 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight } from "next/font/google";
+import { Archivo, Instrument_Serif } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SiteChrome } from "@/components/SiteChrome";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const font = Inter_Tight({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter-tight" });
+// Archivo (variable width + weight) carries structure; Instrument Serif carries voice.
+const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://oussdsgn.vercel.app"),
-  title: { default: `${site.name} | Graphic Designer · Branding, Packaging & Print`, template: `%s | ${site.name}` },
-  description: `${site.fullName} (${site.name}), a multidisciplinary graphic designer based in ${site.city}: brand identity, packaging and print, social media and web design.`,
-  openGraph: { title: `${site.name} | ${site.role}`, type: "website", url: "/" },
+  title: { default: `${site.fullName} · Designer in ${site.city}`, template: `%s | ${site.fullName}` },
+  description: `${site.fullName} (${site.name}) is a multidisciplinary designer in ${site.city}: brand identity, campaigns, packaging, editorial and digital work.`,
+  openGraph: { title: `${site.fullName} · Designer in ${site.city}`, type: "website", url: "/" },
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { themeColor: "#000000" };
+export const viewport: Viewport = { themeColor: "#f1ede4" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={font.variable}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
         <SiteChrome header={<Header />} footer={<Footer />}>{children}</SiteChrome>
       </body>

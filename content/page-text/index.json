@@ -1,7 +1,7 @@
 {
   "heroTitle": [
-    "Senior Graphic",
-    "Designer"
+    "Oussama Aba,",
+    "*designer* from Algiers"
   ],
   "heroLeft": [
     "Brand Design",
@@ -12,19 +12,32 @@
     "Multidisciplinary by nature.",
     "Obsessive about detail."
   ],
-  "homeIntro": "I create thoughtful, high-impact visuals and structured digital experiences built to leave a lasting impression.",
+  "homeIntro": "I design brands, campaigns and packaging, and the ideas that hold them together.",
   "homeIntroText": [
-    "I’m Oussama, a creative focused on shaping bold visuals and purposeful digital experiences. My work sits at the intersection of clarity and expression, where strong ideas meet clean execution.",
-    "I approach every project with intention, crafting solutions that not only look refined but communicate effectively and leave a lasting impression."
+    "Multidisciplinary designer, 7+ years across brand identity, advertising, packaging, editorial and digital. Growing toward art direction."
   ],
   "servicesTitle": "Thoughtful, high-impact visuals and structured digital experiences built for your brand",
   "ctaTitle": [
-    "Let’s make something",
-    "amazing together."
+    "Have a brief?",
+    "Write to me."
   ],
   "journalIntro": "Notes on design, my thoughts and ideas from other studios that caught my eye.",
   "storeIntro": "Alongside client work, I create digital assets and artwork for other creatives, available on Gumroad, Magnific and DeviantArt.",
   "explorationsNote": "Personal image-making: light, colour and portraiture.",
   "contactTitle": "Get in touch",
-  "notFound": "This page doesn’t exist, but your next project could."
+  "notFound": "This page doesn’t exist, but your next project could.",
+  "approach": [
+    {
+      "title": "One idea, many formats",
+      "text": "A campaign or an identity has to work on a billboard, a phone screen and a box. I look for the one idea that holds across all of them, then build the formats around it."
+    },
+    {
+      "title": "Local, on purpose",
+      "text": "Much of my work speaks to Algerian audiences. I use the language, places and references people recognise, while keeping the brand's own voice intact."
+    },
+    {
+      "title": "Systems, not single pieces",
+      "text": "An identity is a set of rules as much as a logo: a core mark, colour, type and applications, documented so the brand stays consistent after it leaves my hands."
+    }
+  ]
 }

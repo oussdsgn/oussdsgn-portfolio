@@ -6,7 +6,7 @@ import { apps } from "@/data/site";
 export function OngoingApps() {
   if (!apps.length) return null;
   return (
-    <section className="more apps" aria-labelledby="apps-title">
+    <section id="apps" className="more apps" aria-labelledby="apps-title">
       <div className="more__head">
         <h2 id="apps-title" className="more__title">Ongoing projects</h2>
         <p className="more__note">Apps I design and build myself, from the first sketch to the code.</p>
