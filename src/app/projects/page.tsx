@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import { WorkExplorer } from "@/components/WorkExplorer";
 import { OngoingApps } from "@/components/OngoingApps";
 import { Cta } from "@/components/Cta";
-import { projects } from "@/data/site";
+import { pageText, projects } from "@/data/site";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata: Metadata = { title: "Work", description: pageText.workIntro || undefined };
 
-export default function ProjectsPage() {
+export default function WorkPage() {
   return (
     <>
       <div className="page-top">
         <div className="container">
-          <div className="page-head">
-            <h1 className="page-title page-title--caps"><span className="line"><span>Projects</span></span></h1>
-            <p className="page-head__count">({String(projects.length).padStart(2, "0")})</p>
-          </div>
+          <header className="v-head">
+            <h1 className="v-head__title"><span className="line"><span>Work</span></span><sup className="v-head__count">{projects.length}</sup></h1>
+            {pageText.workIntro && <p className="v-head__intro">{pageText.workIntro}</p>}
+          </header>
           <WorkExplorer />
           <OngoingApps />
         </div>

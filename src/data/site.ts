@@ -72,6 +72,7 @@ export const pageText = {
   servicesTitle: (T.servicesTitle ?? "") as string,
   ctaTitle: arr<string>(T.ctaTitle),
   approach: arr<{ title: string; text?: string }>(T.approach),
+  workIntro: (T.workIntro ?? "") as string,
   journalIntro: (T.journalIntro ?? "") as string,
   storeIntro: (T.storeIntro ?? "") as string,
   explorationsNote: (T.explorationsNote ?? "") as string,

@@ -270,6 +270,7 @@ export default config({
           itemLabel: (p) => p.fields.title.value || "Principle",
         }),
         ctaTitle: list("Contact block lines", "Line"),
+        workIntro: area("Work page intro"),
         heroLeft: list("(unused in V2) old hero list", "Line"),
         heroRight: list("(unused in V2) old hero lines", "Line"),
         servicesTitle: area("(unused in V2) old services heading"),
