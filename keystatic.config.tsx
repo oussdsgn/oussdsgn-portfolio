@@ -318,7 +318,7 @@ export default config({
         journalIntro: area("Journal page intro"),
         storeIntro: area("Store page intro"),
         explorationsNote: t("About: visual explorations note"),
-        contactTitle: t("Contact page title"),
+        contactTitle: area("Contact page intro"),
         notFound: t("404 page text"),
       },
     }),

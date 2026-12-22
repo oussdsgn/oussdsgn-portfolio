@@ -14,9 +14,9 @@ export function StoreGrid({ products, kinds }: { products: Product[]; kinds: str
   return (
     <>
       {kinds.length > 1 && (
-        <div className="filters" role="group" aria-label="Filter products">
+        <div className="tabs" role="group" aria-label="Filter products">
           {[ALL, ...kinds].map((k) => (
-            <button key={k} className="filter" aria-pressed={active === k} onClick={() => setActive(k)}>
+            <button key={k} className="tab" aria-pressed={active === k} onClick={() => setActive(k)}>
               {k}<sup>{k === ALL ? products.length : products.filter((p) => p.kind === k).length}</sup>
             </button>
           ))}

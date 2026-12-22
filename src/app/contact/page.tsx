@@ -1,42 +1,45 @@
+import type React from "react";
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { Clock } from "@/components/Clock";
 import { Reveal } from "@/components/Reveal";
 import { pageText, site } from "@/data/site";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact",
+  description: `Contact ${site.fullName}, a designer in ${site.city}: email, phone and a contact form.`,
+};
 
 export default function ContactPage() {
   return (
-    <section className="contact dark" data-header-dark>
-      <div className="container contact__inner">
-        <div className="contact__aside">
-          <h1 className="contact__title"><span className="line"><span>{pageText.contactTitle}</span></span></h1>
-          <Reveal className="contact__info" delay={150}>
-            <div>
-              <p className="contact__key">Email</p>
-              <a className="contact__value contact__mail" href={`mailto:${site.email}`}>{site.email}</a>
-            </div>
-            <div>
-              <p className="contact__key">Phone / WhatsApp</p>
-              <a className="contact__value contact__mail" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
-            </div>
-            <div>
-              <p className="contact__key">Based in</p>
-              <p className="contact__value">{site.city}, <Clock showCity={false} /> local time</p>
-            </div>
-            <div>
-              <p className="contact__key">Follow</p>
-              <ul className="contact__social">
-                {site.socials.map((s) => (
-                  <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>
-                ))}
-              </ul>
-            </div>
+    <div className="page-top contact-page">
+      <div className="container">
+        <header className="v-head">
+          <h1 className="v-head__title" style={{ "--chars": 7 } as React.CSSProperties}><span className="line"><span>Contact</span></span></h1>
+          {pageText.contactTitle && <p className="v-head__intro">{pageText.contactTitle}</p>}
+        </header>
+        <div className="c-grid">
+          <Reveal className="c-info">
+            <a className="c-email" href={`mailto:${site.email}`}>{site.email}</a>
+            <dl className="cs-facts">
+              {site.phone && <div><dt>Phone / WhatsApp</dt><dd><a className="link-line" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a></dd></div>}
+              <div><dt>Based in</dt><dd>{site.city}, <Clock showCity={false} /> local time</dd></div>
+              <div>
+                <dt>Elsewhere</dt>
+                <dd>
+                  <ul className="c-social">
+                    {site.socials.map((s) => <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>)}
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </Reveal>
+          <Reveal className="c-form" delay={100}>
+            <p className="kicker"><span>Write to me</span></p>
+            <ContactForm />
           </Reveal>
         </div>
-        <Reveal delay={100}><ContactForm /></Reveal>
       </div>
-    </section>
+    </div>
   );
 }
