@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
 import { Arrow } from "@/components/Logo";
 import { Rich } from "@/components/Rich";
-import { apps, clients, experience, pageText, products, selectedWorks, testimonials, type Project } from "@/data/site";
+import { apps, clients, experience, pageText, products, selectedWorks, site, testimonials, type Project } from "@/data/site";
 
 /** "Packaging", "Campaign · 2025": the first tag, plus the year when it's known. */
 const meta = (p: Project) => [p.tags[0], p.year && !p.year.startsWith("TODO") ? p.year : null].filter(Boolean).join(" · ");
@@ -15,8 +15,21 @@ export default function Home() {
   const featured = rest.slice(0, 4);
   const quote = testimonials[0];
 
+  // Tells search engines this site belongs to a person (name, role, city, profiles).
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: site.fullName,
+    alternateName: site.name,
+    jobTitle: "Multidisciplinary designer",
+    url: "https://oussdsgn.vercel.app",
+    address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "DZ" },
+    sameAs: site.socials.map((s) => s.href),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       {/* 1 · Statement, lead image and the index of featured work */}
       <section className="h-hero" aria-labelledby="h-title">
         <div className="container">
@@ -26,17 +39,17 @@ export default function Home() {
             ))}
           </h1>
           <div className="h-hero__grid">
-            <Reveal className="h-hero__lede">
+            <div className="h-hero__lede">
               <p className="h-hero__statement">{pageText.homeIntro}</p>
               {pageText.homeIntroText.map((t, i) => <p key={i} className="h-hero__sub">{t}</p>)}
-            </Reveal>
+            </div>
             {lead && (
-              <Reveal className="h-hero__lead">
+              <div className="h-hero__lead">
                 <Link href={`/projects/${lead.slug}`} data-cursor="View">
                   <Image src={lead.cover ?? lead.image} alt={lead.title} placeholder="blur" priority sizes="(max-width: 760px) 100vw, 55vw" />
                 </Link>
                 <p className="caption"><span>{lead.title}</span><span>{meta(lead)}</span></p>
-              </Reveal>
+              </div>
             )}
           </div>
 

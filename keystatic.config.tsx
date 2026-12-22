@@ -328,7 +328,7 @@ export default config({
       path: "content/home/",
       format: { data: "json" },
       schema: {
-        selectedWorks: fields.multiRelationship({ label: "Selected works", collection: "projects", description: "Shown on the home page, in this order." }),
+        selectedWorks: fields.multiRelationship({ label: "Featured work", collection: "projects", description: "The home page index and the Featured tier of the Work page, in this order. The first one is the large image on the home page." }),
         services: fields.array(
           fields.object({
             title: req("Title"),
@@ -336,12 +336,12 @@ export default config({
             image: img("Image"),
             phone: img("Phone screen (shown in a phone instead of an image)"),
           }),
-          { label: "Services", itemLabel: (p) => p.fields.title.value }
+          { label: "(unused in V2) Services", itemLabel: (p) => p.fields.title.value }
         ),
-        process: fields.array(fields.object({ title: req("Title"), text: area("Text") }), { label: "Process steps", itemLabel: (p) => p.fields.title.value }),
+        process: fields.array(fields.object({ title: req("Title"), text: area("Text") }), { label: "(unused in V2) Process steps", itemLabel: (p) => p.fields.title.value }),
         testimonials: fields.array(
           fields.object({ quote: area("Quote"), name: req("Name"), role: t("Role"), image: img("Photo") }),
-          { label: "Testimonials", itemLabel: (p) => p.fields.name.value }
+          { label: "Testimonials", description: "The first one is quoted on the home and About pages.", itemLabel: (p) => p.fields.name.value }
         ),
         stats: fields.array(
           fields.object({
@@ -351,7 +351,7 @@ export default config({
             label: req("Label"),
             text: t("Text"),
           }),
-          { label: "Numbers", itemLabel: (p) => `${p.fields.value.value}${p.fields.suffix.value} ${p.fields.label.value}` }
+          { label: "(unused in V2) Numbers", itemLabel: (p) => `${p.fields.value.value}${p.fields.suffix.value} ${p.fields.label.value}` }
         ),
       },
     }),

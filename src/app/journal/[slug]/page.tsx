@@ -51,7 +51,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const a = getArticle((await params).slug);
   if (!a) return {};
   const first = a.body.find((b) => "p" in b) as { p: string } | undefined;
-  return { title: a.title, description: a.dek ?? first?.p };
+  const description = a.dek ?? first?.p;
+  return {
+    title: a.title,
+    description,
+    alternates: { canonical: `/journal/${a.slug}` },
+    openGraph: { title: a.title, description, type: "article", url: `/journal/${a.slug}`, images: [{ url: a.image.src, width: a.image.width, height: a.image.height }] },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function ArticlePage({ params }: Params) {

@@ -24,7 +24,7 @@ export default function JournalPage() {
           </header>
 
           {lead && (
-            <Reveal as="article" className="j-lead">
+            <article className="j-lead">
               <Link href={`/journal/${lead.slug}`} className="j-lead__link" data-cursor="Read">
                 <span className="j-lead__media"><Image src={lead.image} alt="" placeholder="blur" priority sizes="(max-width: 760px) 100vw, 58vw" /></span>
                 <span className="j-lead__text">
@@ -34,7 +34,7 @@ export default function JournalPage() {
                   <span className="link-line">Read the article</span>
                 </span>
               </Link>
-            </Reveal>
+            </article>
           )}
 
           {rest.length > 0 && (

@@ -24,9 +24,13 @@ export function StoreGrid({ products, kinds }: { products: Product[]; kinds: str
       )}
       <div className="pgrid" key={active}>
         {shown.map((p, i) => (
-          <Reveal key={p.slug} delay={(i % 3) * 80}>
-            <ProductCard p={p} />
-          </Reveal>
+          i < 3 ? (
+            <div key={p.slug}><ProductCard p={p} priority /></div>
+          ) : (
+            <Reveal key={p.slug} delay={(i % 3) * 80}>
+              <ProductCard p={p} />
+            </Reveal>
+          )
         ))}
       </div>
     </>

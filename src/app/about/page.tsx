@@ -22,9 +22,9 @@ export default function AboutPage() {
       {/* The portrait (its only appearance on the site) beside a first-person intro */}
       <section className="a-hero">
         <div className="container a-hero__grid">
-          <Reveal className="a-hero__photo">
+          <div className="a-hero__photo">
             <Image src={site.images.hero} alt={`Portrait of ${site.fullName}`} placeholder="blur" priority sizes="(max-width: 760px) 100vw, 45vw" quality={90} />
-          </Reveal>
+          </div>
           <div className="a-hero__text">
             <p className="cs-kicker">About</p>
             <h1 className="a-hero__intro">{about.intro}</h1>

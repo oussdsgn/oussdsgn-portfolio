@@ -35,9 +35,14 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
+  const description = project.info?.[0] ?? `${project.title}: ${project.tags.join(", ")}`;
+  const cover = project.cover ?? project.image;
   return {
     title: project.title,
-    description: project.info?.[0] ?? `${project.title}: ${project.tags.join(", ")}`,
+    description,
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: { title: `${project.title} · Oussama Aba`, description, type: "article", url: `/projects/${project.slug}`, images: [{ url: cover.src, width: cover.width, height: cover.height }] },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -70,9 +75,9 @@ export default async function ProjectPage({ params }: Params) {
           </header>
         </div>
 
-        <Reveal className="cs-cover">
+        <div className="cs-cover">
           <Image src={project.cover ?? project.image} alt={`${project.title} cover`} placeholder="blur" priority sizes="100vw" />
-        </Reveal>
+        </div>
 
         <div className="container">
           <section className="cs-intro">

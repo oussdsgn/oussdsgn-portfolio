@@ -6,11 +6,11 @@ import type { Product } from "@/data/site";
 export const productKindLine = (p: Product) => (p.files ? `${p.kind} / ${p.files}` : p.kind);
 
 /** A product on the Store page: the whole cover, its type, name and the start of its description. */
-export function ProductCard({ p, compact = false }: { p: Product; compact?: boolean }) {
+export function ProductCard({ p, compact = false, priority = false }: { p: Product; compact?: boolean; priority?: boolean }) {
   return (
     <Link className="pcard" href={`/store/${p.slug}`} data-cursor="View">
       <span className="pcard__media">
-        <Image src={p.image} alt="" placeholder="blur" sizes="(max-width: 760px) 100vw, 30vw" />
+        <Image src={p.image} alt="" placeholder="blur" priority={priority} sizes="(max-width: 760px) 100vw, 30vw" />
         <span className="pcard__tags">
           <span className="pcard__price">{p.price === undefined ? "Free" : `$${p.price}`}</span>
           {p.app && <span className="pcard__app" title={`For ${appNames[p.app] ?? p.app}`}>{p.app}</span>}

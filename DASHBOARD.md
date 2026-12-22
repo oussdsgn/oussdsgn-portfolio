@@ -4,20 +4,22 @@ Everything on the site is edited at **https://oussdsgn.vercel.app/keystatic**:
 
 | Section | What it controls |
 |---|---|
-| **Projects** | Every case study: title, URL, order, tags, thumbnail/cover, services, year, intro, link, draft flag and the page content (text sections, image rows, details lists, before/after, video). |
-| **Journal articles** | Title, URL, date, category, cover, subtitle, body (paragraphs, images, videos), source button, links, credits. |
-| **Home page** | Selected works (picked from your projects, in order), services, process steps, testimonials, numbers. |
-| **About page** | Intro, approach, tools, languages, visual explorations, client logos, experience, education. |
+| **Projects** | Every case study: title, URL, order, tags, thumbnail/cover, services, **your role**, **deliverables**, year, intro, link, draft flag and the page content: text sections (shown as numbered chapters), image rows (each with a **layout**: grid, full width, narrow left/right, and captions from the alt text), details lists, before/after, video. A role starting with TODO shows as a yellow placeholder on previews and is hidden live. |
+| **Experiments** | Independent, self-initiated work at /experiments: title, type, year, what it is, tools, an **AI-assisted** tick box (adds a label), images, link, order, draft. Everything here is labelled Self-initiated. |
+| **Journal articles** | Title, URL, date, category, cover, subtitle, body (paragraphs, images, videos), source button, links, credits. The newest article leads the Journal page. |
+| **Home page** | **Featured work** (picked from your projects, in order: the home index and the Featured tier of the Work page; the first one is the big image), testimonials (the first is quoted on Home and About). Services, process and numbers are kept but not shown in V2. |
+| **About page** | Intro (first person, beside the portrait), **story** sections, tools, AI tools, languages, visual explorations, client logos, experience, education. |
 | **Work page** | Category filters, the extra-pieces archive (logos, posts, posters, mockups), the websites list and **Ongoing projects** (your apps: status, platforms, phone screenshot or icon, tile colour, links). |
 | **Store page** | Your products. Each gets its own page at /store/<url>: name, type (sets the filters), files, app badge, pictures, description, price (empty = FREE), download link. |
-| **Page text** | Hero lines, home intro, services heading, contact banner, Journal/Store intros, contact title, 404 text. |
+| **Page text** | Home headline (put a word between \*asterisks\* to set it in the serif italic), statement, supporting line, **How I work** principles, contact block lines, Work / Experiments / Journal / Store intros, Contact intro, 404 text. |
 | **Site settings** | Name, job title, city, time zone, email, phone, contact-form key, hero and portrait images, marquee words, social links, header and footer menus, store cards. |
 
 Each time you press **Save**, the dashboard commits the change to GitHub and Vercel republishes the site. It's live in about a minute.
 
 Tips:
 - **Adding a project:** Projects → Add. A new project gets order 0, so it shows first on the Work page. Tick **Draft** to keep it off the live site while you work on it.
-- **Showing it on the home page:** Home page → Selected works.
+- **Featuring it:** Home page → Featured work. It then appears in the home index and the Featured tier of the Work page.
+- **Adding an experiment:** Experiments → Add. Keep it honest: say it's self-initiated, and tick AI-assisted only when it's true.
 - **Adding a product:** Store page → Products → Add. The card shows the part of the name before " - " (e.g. "Division"), the product page shows the full name.
 - **Images:** upload JPG or PNG at the size you want shown (2000–2800 px wide is plenty). The site makes the smaller versions.
 - **Videos:** MP4, muted, under ~5 MB.

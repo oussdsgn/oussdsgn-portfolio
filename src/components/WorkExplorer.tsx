@@ -82,11 +82,15 @@ export function WorkExplorer() {
             <p className="kicker"><span id="wk-featured">Featured</span><span>{two(selectedWorks.length)}</span></p>
             {pairs.map((pair, r) => (
               <div key={r} className={`wk-pair wk-pair--${r % 2 ? "b" : "a"}`}>
-                {pair.map((p, i) => (
-                  <Reveal key={p.slug} delay={i * 90}>
-                    <Card p={p} n={r * 2 + i + 1} priority={r === 0} sizes="(max-width: 760px) 100vw, 58vw" />
-                  </Reveal>
-                ))}
+                {pair.map((p, i) =>
+                  r === 0 ? (
+                    <div key={p.slug}><Card p={p} n={i + 1} priority sizes="(max-width: 760px) 100vw, 58vw" /></div>
+                  ) : (
+                    <Reveal key={p.slug} delay={i * 90}>
+                      <Card p={p} n={r * 2 + i + 1} sizes="(max-width: 760px) 100vw, 58vw" />
+                    </Reveal>
+                  )
+                )}
               </div>
             ))}
           </section>

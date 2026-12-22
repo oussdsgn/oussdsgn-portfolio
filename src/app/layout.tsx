@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   title: { default: `${site.fullName} · Designer in ${site.city}`, template: `%s | ${site.fullName}` },
   description: `${site.fullName} (${site.name}) is a multidisciplinary designer in ${site.city}: brand identity, campaigns, packaging, editorial and digital work.`,
   openGraph: { title: `${site.fullName} · Designer in ${site.city}`, type: "website", url: "/" },
-  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = { themeColor: "#f1ede4" };
