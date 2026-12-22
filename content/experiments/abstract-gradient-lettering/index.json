@@ -1,0 +1,42 @@
+{
+  "title": "Abstract Gradient Lettering",
+  "order": 10,
+  "kind": "Experimental typography",
+  "year": "2024",
+  "summary": "A self-initiated series of abstract lettering pieces built from gradient colour.",
+  "tools": [],
+  "images": [
+    {
+      "image": "images/0/image.jpg",
+      "alt": "Abstract gradient lettering, page 1"
+    },
+    {
+      "image": "images/1/image.jpg",
+      "alt": "Abstract gradient lettering, page 2"
+    },
+    {
+      "image": "images/2/image.jpg",
+      "alt": "Abstract gradient lettering, page 3"
+    },
+    {
+      "image": "images/3/image.jpg",
+      "alt": "Abstract gradient lettering, page 4"
+    },
+    {
+      "image": "images/4/image.jpg",
+      "alt": "Abstract gradient lettering, page 5"
+    },
+    {
+      "image": "images/5/image.jpg",
+      "alt": "Abstract gradient lettering, page 6"
+    },
+    {
+      "image": "images/6/image.jpg",
+      "alt": "Abstract gradient lettering, page 7"
+    }
+  ],
+  "link": {
+    "label": "Full series on Behance",
+    "href": "https://www.behance.net/gallery/195245921/Abstract-Gradient-Lettering"
+  }
+}

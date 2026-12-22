@@ -73,6 +73,7 @@ export const pageText = {
   ctaTitle: arr<string>(T.ctaTitle),
   approach: arr<{ title: string; text?: string }>(T.approach),
   workIntro: (T.workIntro ?? "") as string,
+  experimentsIntro: (T.experimentsIntro ?? "") as string,
   journalIntro: (T.journalIntro ?? "") as string,
   storeIntro: (T.storeIntro ?? "") as string,
   explorationsNote: (T.explorationsNote ?? "") as string,
@@ -291,6 +292,33 @@ export const apps: App[] = arr(W.apps).map((a: any): App => ({
   background: a.background ?? "#eee",
   links: arr(a.links).map(link).filter((l): l is Link => !!l),
 }));
+
+/* ---------- experiments: independent, self-initiated work ---------- */
+export type Experiment = {
+  slug: string;
+  title: string;
+  kind: string;
+  year?: string;
+  summary?: string;
+  tools: string[];
+  aiAssisted: boolean;
+  images: Shot[];
+  link?: Link;
+};
+export const experiments: Experiment[] = arr(C.experiments)
+  .filter((e: any) => showDrafts || !e.draft)
+  .sort((a: any, b: any) => num(a.order ?? 0) - num(b.order ?? 0) || String(a.title).localeCompare(String(b.title)))
+  .map((e: any): Experiment => ({
+    slug: e.slug,
+    title: e.title,
+    kind: e.kind || "Other",
+    year: e.year,
+    summary: e.summary,
+    tools: arr(e.tools),
+    aiAssisted: !!e.aiAssisted,
+    images: arr(e.images),
+    link: link(e.link),
+  }));
 
 /* ---------- store ---------- */
 /** Products on the Store page, each with its own page at /store/<slug>.

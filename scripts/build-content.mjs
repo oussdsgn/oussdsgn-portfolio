@@ -11,7 +11,7 @@ const OUT = path.join(ROOT, "src/data/generated");
 const IMAGE = /\.(jpe?g|png|webp|gif|avif)$/i;
 
 const SINGLETONS = { settings: "settings", pageText: "page-text", home: "home", about: "about", work: "work", store: "store" };
-const COLLECTIONS = { projects: "projects", articles: "articles" };
+const COLLECTIONS = { projects: "projects", articles: "articles", experiments: "experiments" };
 
 function readEntry(dir, keys) {
   const file = path.join(dir, "index.json");

@@ -98,7 +98,7 @@ export default function Home() {
       {(apps.length > 0 || products.length > 0) && (
         <section className="h-indie" aria-labelledby="h-indie-title">
           <div className="container">
-            <p className="kicker"><span id="h-indie-title">Independent work</span><span>Apps and resources I make outside client briefs</span></p>
+            <p className="kicker"><span id="h-indie-title">Independent work</span><Link href="/experiments">Experiments <Arrow /></Link></p>
             <div className="indie">
               {apps.map((a) => {
                 const pic = a.thumbnail ?? a.screen ?? a.icon;

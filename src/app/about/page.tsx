@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { Arrow } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
 import { Cta } from "@/components/Cta";
-import { about, clients, education, experience, explorations, pageText, site, testimonials } from "@/data/site";
+import { about, clients, education, experience, explorations, site, testimonials } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -127,7 +129,7 @@ export default function AboutPage() {
       {explorations.length > 0 && (
         <section className="a-sec a-sec--last" aria-labelledby="a-explore">
           <div className="container">
-            <p className="kicker"><span id="a-explore">Visual explorations</span><span>{pageText.explorationsNote}</span></p>
+            <p className="kicker"><span id="a-explore">Visual explorations</span><Link href="/experiments">All experiments <Arrow /></Link></p>
             <div className="a-explore">
               {explorations.map((img, i) => (
                 <Reveal key={i} className="a-explore__item" delay={i * 70}>

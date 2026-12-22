@@ -1,3 +1,4 @@
+import type React from "react";
 import type { Metadata } from "next";
 import { WorkExplorer } from "@/components/WorkExplorer";
 import { OngoingApps } from "@/components/OngoingApps";
@@ -12,7 +13,7 @@ export default function WorkPage() {
       <div className="page-top">
         <div className="container">
           <header className="v-head">
-            <h1 className="v-head__title"><span className="line"><span>Work</span></span><sup className="v-head__count">{projects.length}</sup></h1>
+            <h1 className="v-head__title" style={{ "--chars": 4 } as React.CSSProperties}><span className="line"><span>Work</span></span><sup className="v-head__count">{projects.length}</sup></h1>
             {pageText.workIntro && <p className="v-head__intro">{pageText.workIntro}</p>}
           </header>
           <WorkExplorer />

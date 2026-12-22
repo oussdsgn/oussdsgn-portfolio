@@ -1,0 +1,29 @@
+{
+  "title": "Visual Explorations",
+  "order": 20,
+  "kind": "Image-making",
+  "summary": "Personal image-making: light, colour and portraiture.",
+  "tools": [],
+  "images": [
+    {
+      "image": "images/0/image.jpg",
+      "alt": "Portrait in red with a pleated ruff collar, surrounded by pink peonies"
+    },
+    {
+      "image": "images/1/image.jpg",
+      "alt": "Silhouette of a woman in black against a violet and coral glow"
+    },
+    {
+      "image": "images/2/image.jpg",
+      "alt": "Portrait lit in red and blue, lying on crimson satin with a jewelled collar"
+    },
+    {
+      "image": "images/3/image.jpg",
+      "alt": "Figure in a wide-brimmed hat and metallic dress, silhouetted on orange"
+    },
+    {
+      "image": "images/4/image.jpg",
+      "alt": "Blonde portrait in orange light with a teal rim light"
+    }
+  ]
+}

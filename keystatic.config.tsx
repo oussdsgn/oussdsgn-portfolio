@@ -175,7 +175,7 @@ export default config({
   ui: {
     brand: { name: "oussdsgn" },
     navigation: {
-      Content: ["projects", "articles"],
+      Content: ["projects", "experiments", "articles"],
       Pages: ["home", "about", "work", "store", "pageText"],
       Settings: ["settings"],
     },
@@ -203,6 +203,33 @@ export default config({
         info: paragraphs("Intro paragraphs"),
         link: link("External link (optional)"),
         blocks: projectBlocks,
+      },
+    }),
+    experiments: collection({
+      label: "Experiments",
+      slugField: "title",
+      path: "content/experiments/*/",
+      format: { data: "json" },
+      columns: ["title", "year"],
+      entryLayout: "form",
+      schema: {
+        title: fields.slug({ name: { label: "Title" }, slug: { label: "URL", description: "Used as the anchor: /experiments#<this>" } }),
+        order: fields.integer({ label: "Order", description: "Lower comes first.", defaultValue: 0 }),
+        draft: fields.checkbox({ label: "Draft", description: "Hidden on the live site." }),
+        kind: fields.select({
+          label: "Type",
+          defaultValue: "Experimental typography",
+          options: [
+            "Speculative identity", "Campaign concept", "Experimental typography", "Editorial composition",
+            "Image-making", "AI-assisted exploration", "Creative direction study", "Digital product", "Other",
+          ].map((v) => ({ label: v, value: v })),
+        }),
+        year: t("Year"),
+        summary: area("What it is", "One or two lines: what you explored and why. Say plainly that it's self-initiated."),
+        tools: list("Tools", "Tool"),
+        aiAssisted: fields.checkbox({ label: "Made with AI-assisted tools", description: "Shows an 'AI-assisted' label. Tick only when it's true." }),
+        images: shots("Images"),
+        link: link("External link (optional)"),
       },
     }),
     articles: collection({
@@ -284,6 +311,7 @@ export default config({
         }),
         ctaTitle: list("Contact block lines", "Line"),
         workIntro: area("Work page intro"),
+        experimentsIntro: area("Experiments page intro"),
         heroLeft: list("(unused in V2) old hero list", "Line"),
         heroRight: list("(unused in V2) old hero lines", "Line"),
         servicesTitle: area("(unused in V2) old services heading"),
