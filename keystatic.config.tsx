@@ -333,8 +333,13 @@ export default config({
       path: "content/about/",
       format: { data: "json" },
       schema: {
-        intro: area("Intro", "Large text at the top of the page."),
-        approach: area("Approach"),
+        intro: area("Intro", "Large first-person text beside the portrait."),
+        story: fields.array(fields.object({ title: req("Title"), text: area("Text") }), {
+          label: "Story",
+          description: "Short sections under the intro, e.g. background, how I work, where I'm heading.",
+          itemLabel: (p) => p.fields.title.value || "Section",
+        }),
+        approach: area("(unused in V2) Approach"),
         tools: list("Toolkit", "Tool"),
         aiTools: list("AI & generative tools", "Tool"),
         languages: list("Languages", "Language"),

@@ -1,5 +1,19 @@
 {
-  "intro": "Hi, I’m Ouss, a multidisciplinary graphic designer with 7+ years of experience across branding, visual communication, UI/UX design and social media content. I strengthen brand identities, grow engagement and deliver high-impact digital and print work.",
+  "intro": "I’m Oussama Aba, a multidisciplinary designer based in Algiers. For 7+ years I’ve worked across brand identity, advertising, packaging, editorial and digital, in agencies, in-house and with my own clients.",
+  "story": [
+    {
+      "title": "A linguist by training",
+      "text": "Before design, I studied language: a bachelor’s in English and a master’s in sociolinguistics at the University of Tlemcen, with a thesis on how social factors shape the way people use language online. It still shapes my work. I think about who is reading, in which language, and what a word or an image means to them. Most of my projects move between Arabic, French and English."
+    },
+    {
+      "title": "How I work",
+      "text": "I start with the idea and the audience, then build the system: type, colour, image and the rules that hold them together. AI-assisted tools are part of my process too: they speed up exploration and production, while the craft and the brand always stay in charge."
+    },
+    {
+      "title": "Where I’m heading",
+      "text": "I’m growing toward art direction: shaping the idea and the visual direction of a project, not only its execution. The Journal and my independent work are where I practise that outside client briefs."
+    }
+  ],
   "approach": "I believe great design sits at the intersection of function and emotion. Every decision is guided by clarity, usability and impact, ensuring that the final product communicates effectively while delivering a seamless user experience. AI-assisted tools are part of my process too: they speed up exploration and production, while the craft and the brand always stay in charge.",
   "tools": [
     "Photoshop",

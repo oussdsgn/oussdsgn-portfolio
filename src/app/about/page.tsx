@@ -1,118 +1,143 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { RevealWords } from "@/components/RevealWords";
 import { Reveal } from "@/components/Reveal";
-import { SectionLabel } from "@/components/SectionLabel";
-import { Stats } from "@/components/Stats";
 import { Cta } from "@/components/Cta";
-import { about, clients, education, experience, explorations, pageText, site, stats } from "@/data/site";
+import { about, clients, education, experience, explorations, pageText, site, testimonials } from "@/data/site";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = {
+  title: "About",
+  description: `${site.fullName}, a multidisciplinary designer in ${site.city}: background, experience, education and tools.`,
+};
+
+const two = (n: number) => String(n).padStart(2, "0");
 
 export default function AboutPage() {
+  const current = experience.find((e) => /present/i.test(e.period) && e.company !== "Freelance");
+  const quote = testimonials[0];
+
   return (
     <>
-      <section className="about-hero" data-header-dark aria-hidden="true">
-        <Image src={site.images.hero} alt="" fill priority placeholder="blur" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" quality={90} style={{ objectFit: "cover", objectPosition: "center 18%" }} />
-      </section>
-
-      <section className="about-intro">
-        <div className="container">
-          <RevealWords as="h1" className="about-intro__text" text={about.intro} />
-        </div>
-      </section>
-
-      <section>
-        <div className="container">
-          <div className="approach">
-            <Reveal as="h2" className="approach__label">Approach</Reveal>
-            <Reveal as="p" className="approach__text" delay={100}>{about.approach}</Reveal>
+      {/* The portrait (its only appearance on the site) beside a first-person intro */}
+      <section className="a-hero">
+        <div className="container a-hero__grid">
+          <Reveal className="a-hero__photo">
+            <Image src={site.images.hero} alt={`Portrait of ${site.fullName}`} placeholder="blur" priority sizes="(max-width: 760px) 100vw, 45vw" quality={90} />
+          </Reveal>
+          <div className="a-hero__text">
+            <p className="cs-kicker">About</p>
+            <h1 className="a-hero__intro">{about.intro}</h1>
+            <dl className="a-hero__facts">
+              <div><dt>Based in</dt><dd>{site.city}</dd></div>
+              {current && <div><dt>Currently</dt><dd>{current.role}, {current.company}</dd></div>}
+              {about.languages.length > 0 && <div><dt>Languages</dt><dd>{about.languages.join(", ")}</dd></div>}
+              <div><dt>Contact</dt><dd><a className="link-line" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+            </dl>
           </div>
-          <div className="about-stats"><Stats items={stats} /></div>
         </div>
       </section>
 
-      <section className="timeline">
+      {/* Story: background, how I work, where I'm heading */}
+      {about.story.length > 0 && (
         <div className="container">
-          <SectionLabel index="01" title="Experience" />
-          <ol className="timeline__list">
+          {about.story.map((s, i) => (
+            <section key={s.title} className="cs-row cs-text">
+              <Reveal as="h2" className="cs-label"><span className="cs-label__n">{two(i + 1)}</span>{s.title}</Reveal>
+              {s.text && <Reveal className="cs-copy" delay={80}><p>{s.text}</p></Reveal>}
+            </section>
+          ))}
+        </div>
+      )}
+
+      {/* Experience */}
+      <section className="a-sec" aria-labelledby="a-exp">
+        <div className="container">
+          <p className="kicker"><span id="a-exp">Experience</span><span>{experience.length} roles</span></p>
+          <ol className="a-jobs">
             {experience.map((job) => (
-              <Reveal as="li" key={job.company + job.role} className="job">
-                <p className="job__period">{job.period}</p>
-                <div className="job__head">
-                  <h3 className="job__company">
-                    {job.href ? <a href={job.href} target="_blank" rel="noopener noreferrer">{job.company} <span aria-hidden="true">↗</span></a> : job.company}
+              <Reveal as="li" key={job.company + job.role} className="a-job">
+                <p className="a-job__period">{job.period}</p>
+                <div className="a-job__head">
+                  <h3 className="a-job__company">
+                    {job.href ? <a href={job.href} target="_blank" rel="noopener noreferrer">{job.company} ↗</a> : job.company}
                   </h3>
-                  <p className="job__role">{job.role}</p>
+                  <p className="a-job__role">{job.role}</p>
                 </div>
-                {job.points.length > 0 && (
-                  <ul className="job__points">{job.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
-                )}
+                {job.points.length > 0 && <ul className="a-job__points">{job.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>}
               </Reveal>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="timeline timeline--edu">
+      {/* Education, tools, languages */}
+      <section className="a-sec" aria-labelledby="a-edu">
         <div className="container">
-          <SectionLabel index="02" title="Education & Tools" />
-          <div className="edu">
-            <ol className="edu__list">
-              {education.map((e) => (
-                <Reveal as="li" key={e.title} className="edu__item">
-                  <p className="job__period">{e.period}</p>
-                  <div>
-                    <h3 className="edu__title">{e.title}</h3>
-                    <p className="edu__school">{e.school}</p>
-                    {e.note && <p className="edu__note">{e.note}</p>}
-                  </div>
-                </Reveal>
-              ))}
-            </ol>
-            <Reveal className="tools" delay={120}>
-              <h3 className="tools__title">Toolkit</h3>
-              <ul className="tools__list">{about.tools.map((t) => <li key={t}>{t}</li>)}</ul>
-              <h3 className="tools__title tools__title--next">AI & generative tools</h3>
-              <ul className="tools__list">{about.aiTools.map((t) => <li key={t}>{t}</li>)}</ul>
-              <h3 className="tools__title tools__title--next">Languages</h3>
-              <ul className="tools__list">{about.languages.map((t) => <li key={t}>{t}</li>)}</ul>
+          <p className="kicker"><span id="a-edu">Education and tools</span></p>
+          <div className="a-cols">
+            <div className="a-col a-col--wide">
+              <h3 className="a-col__title">Education</h3>
+              <ol className="a-edu">
+                {education.map((e) => (
+                  <li key={e.title}>
+                    <span className="a-edu__period">{e.period}</span>
+                    <span className="a-edu__title">{e.title}</span>
+                    <span className="a-edu__school">{e.school}</span>
+                    {e.note && <span className="a-edu__note">{e.note}</span>}
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="a-col">
+              <h3 className="a-col__title">Toolkit</h3>
+              <ul className="a-list">{about.tools.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+            <div className="a-col">
+              <h3 className="a-col__title">AI and generative</h3>
+              <ul className="a-list">{about.aiTools.map((t) => <li key={t}>{t}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* One real quote */}
+      {quote && (
+        <section className="a-sec">
+          <div className="container">
+            <Reveal as="figure" className="a-quote">
+              <blockquote>“{quote.quote}”</blockquote>
+              <figcaption><b>{quote.name}</b>{quote.role}</figcaption>
             </Reveal>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="explorations">
-        <div className="container">
-          <div className="explorations__head">
-            <h2 className="clients__title">Visual explorations</h2>
-            <p className="explorations__note">{pageText.explorationsNote}</p>
+      {/* Clients */}
+      {clients.length > 0 && (
+        <section className="a-sec" aria-labelledby="a-clients">
+          <div className="container">
+            <p className="kicker"><span id="a-clients">Brands I’ve worked with</span><span>{clients.length}</span></p>
+            <ul className="logos">
+              {clients.map((c) => <li key={c.name}><Image src={c.image} alt={c.name} sizes="140px" /></li>)}
+            </ul>
           </div>
-          <div className="explorations__grid">
-            {explorations.map((img, i) => (
-              <Reveal key={i} className={`exploration exploration--${i + 1}`} delay={i * 70}>
-                <Image src={img} alt="" placeholder="blur" sizes="(max-width: 760px) 50vw, 20vw" />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="clients">
-        <div className="container">
-          <div className="explorations__head">
-            <h2 className="clients__title">Brands I’ve worked with</h2>
-            <p className="explorations__note">{clients.length} brands across healthcare, tech, retail, logistics and more.</p>
+      {/* Personal image-making */}
+      {explorations.length > 0 && (
+        <section className="a-sec a-sec--last" aria-labelledby="a-explore">
+          <div className="container">
+            <p className="kicker"><span id="a-explore">Visual explorations</span><span>{pageText.explorationsNote}</span></p>
+            <div className="a-explore">
+              {explorations.map((img, i) => (
+                <Reveal key={i} className="a-explore__item" delay={i * 70}>
+                  <Image src={img} alt="" placeholder="blur" sizes="(max-width: 760px) 50vw, 20vw" />
+                </Reveal>
+              ))}
+            </div>
           </div>
-          <ul className="clients__grid">
-            {clients.map((c, i) => (
-              <Reveal as="li" key={c.name} className="client" delay={(i % 7) * 50}>
-                <Image src={c.image} alt={c.name} sizes="(max-width: 760px) 40vw, 14vw" />
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
+        </section>
+      )}
 
       <Cta />
     </>

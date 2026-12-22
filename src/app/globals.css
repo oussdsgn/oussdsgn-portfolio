@@ -1354,7 +1354,7 @@ p.cs-list.is-todo { display: inline-block; }
 .h-cred { padding: 140px 0 120px; }
 .logos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .logos li { min-width: 0; display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 18px 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.logos img { width: auto; max-width: 100%; max-height: 52px; object-fit: contain; filter: grayscale(1) brightness(1.08) contrast(1.25); mix-blend-mode: multiply; opacity: 0.8; transition: filter 0.4s, opacity 0.4s; }
+.logos img { width: auto; max-width: 100%; max-height: 52px; object-fit: contain; filter: grayscale(1) brightness(1.12) contrast(1.3); mix-blend-mode: multiply; opacity: 0.8; transition: filter 0.4s, opacity 0.4s; }
 .logos li:hover img { filter: none; opacity: 1; }
 .cred { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; margin-top: 64px; }
 .cred__jobs { grid-column: 1 / 7; border-top: 1px solid var(--ink); }
@@ -1497,6 +1497,49 @@ button.index__row { width: 100%; text-align: left; }
 .cs-next__media img { filter: none; }
 .cs-next__arrow { grid-column: 12; justify-self: end; width: 40px; }
 
+/* About */
+.a-hero { padding-top: calc(var(--header-h) + 40px); }
+.a-hero__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; align-items: end; }
+.a-hero__photo { grid-column: 1 / 6; overflow: hidden; background: #160607; }
+.a-hero__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 38% 30%; transform: scale(1.02); transform-origin: 38% 30%; }
+.a-hero__text { grid-column: 7 / -1; padding-bottom: 6px; }
+.a-hero__intro { margin-top: 18px; font-size: clamp(28px, 2.7vw, 42px); font-weight: 400; line-height: 1.15; letter-spacing: -0.015em; }
+.a-hero__facts { margin: 40px 0 0; border-top: 1px solid var(--ink); }
+.a-hero__facts > div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.a-hero__facts dt { color: var(--grey); font-size: 13px; padding-top: 2px; }
+.a-hero__facts dd { margin: 0; }
+.a-sec { padding-top: 120px; }
+.a-sec--last { padding-bottom: 120px; }
+.a-jobs { border-top: 0; }
+.a-job { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.a-job__period { grid-column: 1 / 3; font-size: 14px; color: var(--grey); font-variant-numeric: tabular-nums; }
+.a-job__head { grid-column: 3 / 7; }
+.a-job__company { font-size: 19px; font-weight: 600; letter-spacing: -0.005em; }
+.a-job__company a { transition: color 0.3s; } .a-job__company a:hover { color: var(--accent); }
+.a-job__role { margin-top: 2px; font-size: 15px; color: var(--grey); }
+.a-job__points { grid-column: 7 / -1; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; color: #3b3833; }
+.a-job__points li { position: relative; padding-left: 16px; }
+.a-job__points li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 1px; background: var(--accent); }
+.a-cols { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+.a-col { grid-column: span 3; }
+.a-col--wide { grid-column: span 6; }
+.a-col__title { margin-bottom: 16px; font-family: var(--serif); font-size: 30px; font-weight: 400; letter-spacing: -0.005em; }
+.a-edu li { display: grid; gap: 2px; padding: 14px 0; border-top: 1px solid var(--line); }
+.a-edu__period { font-size: 14px; color: var(--grey); font-variant-numeric: tabular-nums; }
+.a-edu__title { font-weight: 600; }
+.a-edu__school { font-size: 15px; color: var(--grey); }
+.a-edu__note { margin-top: 4px; font-size: 14px; line-height: 1.5; color: #3b3833; max-width: 52ch; }
+.a-list { border-top: 1px solid var(--line); }
+.a-list li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.a-quote { margin: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+.a-quote blockquote { grid-column: 2 / 11; margin: 0; font-family: var(--serif); font-size: clamp(30px, 3.4vw, 54px); line-height: 1.08; letter-spacing: -0.01em; }
+.a-quote figcaption { grid-column: 2 / 11; margin-top: 8px; font-size: 14px; color: var(--grey); }
+.a-quote b { display: block; color: var(--ink); font-weight: 600; }
+.a-explore { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.a-explore__item { overflow: hidden; background: var(--paper-2); }
+.a-explore__item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.a-explore__item:nth-child(even) { margin-top: 56px; }
+
 @media (max-width: 1100px) {
   .index__row { grid-template-columns: 48px 1fr 160px 70px 24px; }
   .logos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -1506,12 +1549,29 @@ button.index__row { width: 100%; text-align: left; }
 
 @media (max-width: 760px) {
   .h-hero { padding-top: calc(var(--header-h) + 28px); }
+  .a-hero { padding-top: calc(var(--header-h) + 16px); }
+  .a-hero__grid { display: block; }
+  .a-hero__photo img { aspect-ratio: 4 / 4.4; }
+  .a-hero__text { margin-top: 28px; }
+  .a-hero__intro { font-size: 25px; }
+  .a-hero__facts > div { grid-template-columns: 96px 1fr; }
+  .a-sec { padding-top: 80px; }
+  .a-sec--last { padding-bottom: 80px; }
+  .a-job { display: block; }
+  .a-job__head { margin-top: 4px; }
+  .a-job__points { margin-top: 12px; }
+  .a-cols { display: block; }
+  .a-col + .a-col { margin-top: 36px; }
+  .a-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .a-quote { display: block; }
+  .a-explore { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .a-explore__item:nth-child(even) { margin-top: 32px; }
   .cs-head { padding: 28px 0 28px; }
   .cs-title { font-size: 14vw; }
   .cs-intro { display: block; padding: 40px 0 10px; }
   .cs-intro .cs-facts { margin-top: 32px; }
   .cs-facts > div { grid-template-columns: 96px 1fr; }
-  .cs-row, .cs-text { display: block; padding: 64px 0 48px; }
+  .cs-row, .cs-text { display: block; padding: 48px 0 32px; }
   .cs-text .cs-label { font-size: 32px; margin-bottom: 20px; }
   .cs-copy p, .cs-copy p:first-child { font-size: 17px; }
   .cs-gallery--left, .cs-gallery--right { grid-template-columns: 1fr; }

@@ -223,6 +223,7 @@ export const explorations: StaticImageData[] = arr(A.explorations);
 export const about = {
   intro: (A.intro ?? "") as string,
   approach: (A.approach ?? "") as string,
+  story: arr<{ title: string; text?: string }>(A.story),
   tools: arr<string>(A.tools),
   aiTools: arr<string>(A.aiTools),
   languages: arr<string>(A.languages),
