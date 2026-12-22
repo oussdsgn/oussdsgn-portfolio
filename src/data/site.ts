@@ -95,7 +95,7 @@ type Shot = { image: StaticImageData; alt: string };
 
 export type ProjectBlock =
   | { type: "text"; title: string; paragraphs: string[] }
-  | { type: "gallery"; cols: 1 | 2 | 3 | 4; ratio?: string; images: Shot[] }
+  | { type: "gallery"; cols: 1 | 2 | 3 | 4; layout: "grid" | "bleed" | "left" | "right"; captions: boolean; ratio?: string; images: Shot[] }
   | { type: "placeholder"; cols: 1 | 2 | 3; ratio: string; labels: string[] }
   | { type: "specs"; title: string; items: { label: string; value: string }[] }
   | { type: "compare"; pairs: { before?: Shot; after?: Shot; label: string }[] }
@@ -108,6 +108,8 @@ export type Project = {
   image: StaticImageData;
   cover?: StaticImageData;
   services?: string[];
+  role?: string;
+  deliverables?: string[];
   year?: string;
   info?: string[];
   link?: Link;
@@ -119,7 +121,7 @@ export type Project = {
 const toBlock = ({ discriminant: type, value: v = {} }: any): ProjectBlock => {
   switch (type) {
     case "text": return { type, title: v.title, paragraphs: arr(v.paragraphs) };
-    case "gallery": return { type, cols: num(v.cols) as 1, ratio: v.ratio, images: arr(v.images) };
+    case "gallery": return { type, cols: num(v.cols) as 1, layout: v.layout || "grid", captions: v.captions !== false, ratio: v.ratio, images: arr(v.images) };
     case "placeholder": return { type, cols: num(v.cols) as 1, ratio: v.ratio, labels: arr(v.labels) };
     case "specs": return { type, title: v.title, items: arr(v.items).map((i: { label: string; value?: string }) => ({ label: i.label, value: i.value ?? "" })) };
     case "compare":
@@ -148,6 +150,8 @@ const allProjects: Project[] = arr(C.projects)
     image: p.image,
     cover: p.cover,
     services: p.services,
+    role: p.role,
+    deliverables: arr<string>(p.deliverables).length ? arr<string>(p.deliverables) : undefined,
     year: p.year,
     info: p.info,
     link: link(p.link),

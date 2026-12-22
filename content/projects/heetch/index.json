@@ -12,6 +12,13 @@
     "Campaign Design",
     "Social Media"
   ],
+  "role": "TODO: your role, e.g. Art direction and design, or Design within the agency's direction",
+  "deliverables": [
+    "Erkeb50 promotional campaign",
+    "Ghardaïa launch key visual",
+    "Posters and digital billboard",
+    "Instagram posts"
+  ],
   "year": "2025",
   "info": [
     "Heetch is a French ride-hailing platform operating across multiple markets, including Algeria. For this project, the focus was on developing localized promotional and city-launch visuals for the Algerian market.",
@@ -60,7 +67,8 @@
             "image": "blocks/2/value/images/0/image.jpg",
             "alt": "Heetch Ghardaïa launch key visual in magenta"
           }
-        ]
+        ],
+        "layout": "bleed"
       }
     },
     {

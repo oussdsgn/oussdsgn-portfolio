@@ -10,6 +10,14 @@
     "Art Direction",
     "Brand Identity"
   ],
+  "role": "TODO: your role, e.g. Art direction and design, or Design within the agency's direction",
+  "deliverables": [
+    "Logo and sprinting-figure icon",
+    "Colour palette",
+    "Apparel and race kit",
+    "Merchandise",
+    "Billboard and campaign line"
+  ],
   "year": "2024",
   "info": [
     "Ultra Rapide is an identity built around the idea of speed, movement, and instant action. The brand targets an active, fast-paced audience and uses a visual language designed to communicate velocity at first glance.",
@@ -57,7 +65,8 @@
             "image": "blocks/2/value/images/0/image.jpg",
             "alt": "Ultra Rapide T-shirt, colour palette and logo on black"
           }
-        ]
+        ],
+        "layout": "left"
       }
     },
     {
@@ -81,7 +90,8 @@
             "image": "blocks/4/value/images/0/image.jpg",
             "alt": "Ultra Rapide running vest, shorts, shoes and race bib on a track"
           }
-        ]
+        ],
+        "layout": "bleed"
       }
     },
     {
@@ -93,7 +103,8 @@
             "image": "blocks/5/value/images/0/image.jpg",
             "alt": "Ultra Rapide tagline on a billboard outside a stadium"
           }
-        ]
+        ],
+        "layout": "right"
       }
     }
   ]

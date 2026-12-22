@@ -9,6 +9,11 @@
   "services": [
     "Packaging Design"
   ],
+  "role": "TODO: your role, e.g. Art direction and design, or Design within the agency's direction",
+  "deliverables": [
+    "Carton packaging in two colourways",
+    "Die-lines"
+  ],
   "year": "TODO",
   "info": [
     "Carton packaging for Doubby dôr, a 200 g Dubai-style pistachio chocolate, designed in two colourways, pistachio and deep green, so the range reads as one family on shelf."
@@ -59,7 +64,8 @@
             "image": "blocks/3/value/images/0/image.jpg",
             "alt": "Flat die-lines of the Doubby dôr carton in both colourways"
           }
-        ]
+        ],
+        "layout": "bleed"
       }
     },
     {

@@ -12,6 +12,13 @@
     "Brand Identity",
     "Event Branding"
   ],
+  "role": "TODO: your role, e.g. Art direction and design, or Design within the agency's direction",
+  "deliverables": [
+    "Logo system and V monogram",
+    "Brand guidelines",
+    "Event branding",
+    "Signage"
+  ],
   "year": "2025",
   "info": [
     "Innovea Laboratoires is a pharmaceutical and healthcare research company requiring a full brand identity to reflect its position in scientific innovation and clinical excellence.",
@@ -56,7 +63,8 @@
             "image": "blocks/2/value/images/0/image.jpg",
             "alt": "INNOVEA logo system: primary lockup, monogram and colour reversals"
           }
-        ]
+        ],
+        "layout": "bleed"
       }
     },
     {
@@ -79,7 +87,8 @@
             "image": "blocks/4/value/images/0/image.jpg",
             "alt": "INNOVEA Laboratoires sign on a textured wall in sunlight"
           }
-        ]
+        ],
+        "layout": "right"
       }
     },
     {
@@ -104,7 +113,8 @@
             "image": "blocks/6/value/images/1/image.jpg",
             "alt": "INNOVEA brand guidelines, page 2"
           }
-        ]
+        ],
+        "captions": false
       }
     },
     {
@@ -120,7 +130,8 @@
             "image": "blocks/7/value/images/1/image.jpg",
             "alt": "INNOVEA brand guidelines, page 4"
           }
-        ]
+        ],
+        "captions": false
       }
     },
     {
@@ -136,7 +147,8 @@
             "image": "blocks/8/value/images/1/image.jpg",
             "alt": "INNOVEA brand guidelines, page 6"
           }
-        ]
+        ],
+        "captions": false
       }
     },
     {
@@ -152,7 +164,8 @@
             "image": "blocks/9/value/images/1/image.jpg",
             "alt": "INNOVEA brand guidelines, page 8"
           }
-        ]
+        ],
+        "captions": false
       }
     },
     {
@@ -168,7 +181,8 @@
             "image": "blocks/10/value/images/1/image.jpg",
             "alt": "INNOVEA brand guidelines, page 10"
           }
-        ]
+        ],
+        "captions": false
       }
     },
     {
@@ -184,7 +198,8 @@
             "image": "blocks/11/value/images/1/image.jpg",
             "alt": "INNOVEA brand guidelines, page 12"
           }
-        ]
+        ],
+        "captions": false
       }
     },
     {
@@ -200,7 +215,8 @@
             "image": "blocks/12/value/images/1/image.jpg",
             "alt": "INNOVEA brand guidelines, page 14"
           }
-        ]
+        ],
+        "captions": false
       }
     },
     {
@@ -216,7 +232,8 @@
             "image": "blocks/13/value/images/1/image.jpg",
             "alt": "INNOVEA brand guidelines, page 16"
           }
-        ]
+        ],
+        "captions": false
       }
     }
   ]

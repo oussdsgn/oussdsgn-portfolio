@@ -10,6 +10,13 @@
     "Art Direction",
     "Brand Identity"
   ],
+  "role": "TODO: your role, e.g. Art direction and design, or Design within the agency's direction",
+  "deliverables": [
+    "“te” monogram and logo",
+    "Brand sheet: typeface, app icons and stationery",
+    "Vehicle and container livery",
+    "Flag and labels"
+  ],
   "year": "2026",
   "info": [
     "Twsel Express is a logistics and delivery brand designed around the idea of movement, reliability, and scalability. The identity needed to function across a wide range of touchpoints, from small-format stationery to large-scale transportation and shipping applications.",
@@ -54,7 +61,8 @@
             "image": "blocks/2/value/images/0/image.jpg",
             "alt": "Twsel Express branded truck at a loading dock"
           }
-        ]
+        ],
+        "layout": "bleed"
       }
     },
     {
@@ -95,7 +103,8 @@
             "image": "blocks/5/value/images/0/image.jpg",
             "alt": "Twsel Express stationery, envelope, truck and containers"
           }
-        ]
+        ],
+        "layout": "left"
       }
     }
   ]

@@ -21,13 +21,15 @@ export function CaseStudyBlocks({ blocks, title }: { blocks: ProjectBlock[]; tit
   const nav = useCallback((dir: 1 | -1) => setOpen((i) => (i === null ? i : (i + dir + items.length) % items.length)), [items.length]);
 
   let n = 0;
+  let chapter = 0;
+  const two = (x: number) => String(x).padStart(2, "0");
   return (
     <>
       {blocks.map((b, i) => {
         if (b.type === "text")
           return (
             <section key={i} className="cs-row cs-text">
-              <Reveal as="h2" className="cs-label">{b.title}</Reveal>
+              <Reveal as="h2" className="cs-label"><span className="cs-label__n">{two(++chapter)}</span>{b.title}</Reveal>
               <Reveal className="cs-copy" delay={80}>
                 {b.paragraphs.map((p) => <Copy key={p} text={p} />)}
               </Reveal>
@@ -44,7 +46,7 @@ export function CaseStudyBlocks({ blocks, title }: { blocks: ProjectBlock[]; tit
           if (!rows.length) return null;
           return (
             <section key={i} className="cs-row cs-text">
-              <Reveal as="h2" className="cs-label">{b.title}</Reveal>
+              <Reveal as="h2" className="cs-label"><span className="cs-label__n">{two(++chapter)}</span>{b.title}</Reveal>
               <Reveal as="dl" className="cs-specs" delay={80}>
                 {rows.map((it) => (
                   <div key={it.label} className="cs-specs__row">
@@ -92,16 +94,17 @@ export function CaseStudyBlocks({ blocks, title }: { blocks: ProjectBlock[]; tit
         return (
           <div
             key={i}
-            className={`cs-gallery cs-gallery--${b.cols} ${b.ratio ? "is-cropped" : ""}`}
+            className={`cs-gallery cs-gallery--${b.cols} cs-gallery--${b.layout} ${b.ratio ? "is-cropped" : ""}`}
             style={b.ratio ? ({ "--ratio": b.ratio } as CSSProperties) : undefined}
           >
             {b.images.map((im, j) => {
               const idx = n++;
               return (
-                <Reveal key={j} delay={j * 90}>
+                <Reveal as="figure" key={j} delay={j * 90} className="cs-fig">
                   <button className="cs-media" data-cursor="Zoom" onClick={() => setOpen(idx)} aria-label={`Enlarge: ${im.alt}`}>
-                    <Image src={im.image} alt={im.alt} placeholder="blur" sizes={SIZES[b.cols]} quality={85} />
+                    <Image src={im.image} alt={im.alt} placeholder="blur" sizes={b.layout === "bleed" ? "100vw" : SIZES[b.cols]} quality={85} />
                   </button>
+                  {b.captions && b.cols <= 3 && !/page \d+$/i.test(im.alt) && <figcaption className="cs-cap">{im.alt}</figcaption>}
                 </Reveal>
               );
             })}

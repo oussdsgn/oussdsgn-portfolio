@@ -12,6 +12,13 @@
     "Branding",
     "Social Media"
   ],
+  "role": "TODO: your role, e.g. Art direction and design, or Design within the agency's direction",
+  "deliverables": [
+    "25th anniversary mark",
+    "Stationery, calendar and merchandise",
+    "Building banner",
+    "Social media posts"
+  ],
   "year": "2025",
   "info": [
     "INPHA-MédiS celebrated 25 years “au service de la santé”. The anniversary called for an identity that marks the milestone while staying true to the company’s established brand.",
@@ -28,7 +35,8 @@
             "image": "blocks/0/value/images/0/image.jpg",
             "alt": "INPHA-MédiS 25th anniversary stationery, mugs, calendar and tote bag"
           }
-        ]
+        ],
+        "layout": "right"
       }
     },
     {
@@ -49,7 +57,8 @@
             "image": "blocks/2/value/images/0/image.jpg",
             "alt": "INPHA-MédiS 25 years banner on a glass office building at dusk"
           }
-        ]
+        ],
+        "layout": "bleed"
       }
     },
     {

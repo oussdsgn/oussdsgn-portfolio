@@ -10,6 +10,11 @@
     "Packaging Design",
     "Art Direction"
   ],
+  "role": "TODO: your role, e.g. Art direction and design, or Design within the agency's direction",
+  "deliverables": [
+    "Special-edition box design",
+    "Die-line"
+  ],
   "year": "TODO",
   "info": [
     "Special-edition packaging for the Infinix HOT 20S, co-branded with PUBG Mobile. The box had to carry two brands at once: a smartphone maker and one of the best-known mobile games."
@@ -25,7 +30,8 @@
             "image": "blocks/0/value/images/0/image.jpg",
             "alt": "Infinix HOT 20S × PUBG Mobile box in shrink-wrap on a table"
           }
-        ]
+        ],
+        "layout": "bleed"
       }
     },
     {
@@ -46,7 +52,8 @@
             "image": "blocks/2/value/images/0/image.jpg",
             "alt": "Die-line of the Infinix HOT 20S × PUBG Mobile box with colour swatches on a desk"
           }
-        ]
+        ],
+        "layout": "right"
       }
     },
     {

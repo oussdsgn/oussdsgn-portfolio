@@ -43,7 +43,18 @@ const projectBlocks = fields.blocks(
       itemLabel: (p) => `Images · ${p.fields.images.elements.length} in a row of ${p.fields.cols.value}`,
       schema: fields.object({
         cols: cols(),
+        layout: fields.select({
+          label: "Layout",
+          defaultValue: "grid",
+          options: [
+            { label: "Grid (page width)", value: "grid" },
+            { label: "Full width, edge to edge", value: "bleed" },
+            { label: "Narrow, set to the left", value: "left" },
+            { label: "Narrow, set to the right", value: "right" },
+          ],
+        }),
         ratio: t("Crop ratio", "Optional, e.g. 4 / 5 or 16 / 9. Leave empty to show images uncropped."),
+        captions: fields.checkbox({ label: "Show captions", description: "Prints each image's alt text under it.", defaultValue: true }),
         images: shots("Images"),
       }),
     },
@@ -186,6 +197,8 @@ export default config({
         image: reqImg("Thumbnail", "Card image on the Work page, also the cover unless a cover is set."),
         cover: img("Cover (optional)", "Large image at the top of the case study."),
         services: list("Services", "Service"),
+        role: t("Your role", "What you did, in your words, e.g. Art direction and design, or Design within the agency's direction. Leave empty to hide."),
+        deliverables: list("Deliverables", "Deliverable"),
         year: t("Year"),
         info: paragraphs("Intro paragraphs"),
         link: link("External link (optional)"),

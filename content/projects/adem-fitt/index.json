@@ -11,6 +11,15 @@
     "Branding",
     "Brand Identity"
   ],
+  "role": "TODO: your role, e.g. Art direction and design, or Design within the agency's direction",
+  "deliverables": [
+    "Brand architecture: group, Tourism and Auto X",
+    "Logo system",
+    "Brand guidelines",
+    "Stationery",
+    "Merchandise and staff uniforms",
+    "Social media and app screen"
+  ],
   "year": "2025",
   "info": [
     "Adem Fitt Group is a multi-business group bringing together two distinct activities: Adem Fitt Tourism and Adem Fitt Auto X. The brand needed a visual system capable of presenting both businesses as independent entities while clearly communicating their connection to the same parent group.",
@@ -28,7 +37,8 @@
             "image": "blocks/0/value/images/0/image.jpg",
             "alt": "Pages from the Adem Fitt brand guidelines: clear space, brand story, logo usage, typography and applications"
           }
-        ]
+        ],
+        "layout": "bleed"
       }
     },
     {
@@ -68,7 +78,8 @@
             "image": "blocks/3/value/images/0/image.jpg",
             "alt": "Adem Fitt letterhead, business cards and pencils"
           }
-        ]
+        ],
+        "layout": "left"
       }
     },
     {
@@ -109,7 +120,8 @@
             "image": "blocks/6/value/images/0/image.jpg",
             "alt": "Adem Fitt Tourism social media posts and app screen"
           }
-        ]
+        ],
+        "layout": "right"
       }
     }
   ]
